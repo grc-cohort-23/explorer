@@ -52,4 +52,58 @@ public class ExplorerSearch {
         }
         throw new IllegalArgumentException("No explorer starting location found");
     }
+
+    /**
+     * Returns the locations the explorer can step to from the given location.
+     * Moves are one square up, down, left, or right; they must stay on the
+     * island and cannot land on water (2) or a mountain (3).
+     *
+     * @param island the locations on the island
+     * @param current a two-element array {row, column} of the current location
+     * @return a list of {row, column} locations that can be moved to
+     */
+    public static List<int[]> possibleMoves(int[][] island, int[] current) {
+        int curR = current[0];
+        int curC = current[1];
+
+        List<int[]> moves = new ArrayList<>();
+
+        // up
+        int newR = curR - 1;
+        int newC = curC;
+        if (newR >= 0 && isWalkable(island[newR][newC])) {
+            moves.add(new int[]{newR, newC});
+        }
+
+        // down
+        newR = curR + 1;
+        newC = curC;
+        if (newR < island.length && isWalkable(island[newR][newC])) {
+            moves.add(new int[]{newR, newC});
+        }
+
+        // left
+        newR = curR;
+        newC = curC - 1;
+        if (newC >= 0 && isWalkable(island[newR][newC])) {
+            moves.add(new int[]{newR, newC});
+        }
+
+        // right
+        newR = curR;
+        newC = curC + 1;
+        if (newC < island[newR].length && isWalkable(island[newR][newC])) {
+            moves.add(new int[]{newR, newC});
+        }
+
+        return moves;
+    }
+
+    /**
+     * Returns whether the explorer can stand on a cell with the given value.
+     * Only fields (1) and the starting location (0) are walkable.
+     */
+    private static boolean isWalkable(int value) {
+        return value == 0 || value == 1;
+    }
 }

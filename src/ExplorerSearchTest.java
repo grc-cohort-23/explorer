@@ -1,4 +1,9 @@
 import static org.junit.Assert.*;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import org.junit.Test;
 
 public class ExplorerSearchTest {
@@ -56,6 +61,96 @@ public class ExplorerSearchTest {
             {2,3,1},
         };
         ExplorerSearch.explorerLocation(island);
+    }
+
+    @Test
+    public void testPossibleMoves_allDirectionsOpen() {
+        int[][] island = {
+            {1,1,1},
+            {1,0,1},
+            {1,1,1},
+        };
+        Set<String> moves = toSet(ExplorerSearch.possibleMoves(island, new int[]{1, 1}));
+        assertEquals(Set.of("0,1", "2,1", "1,0", "1,2"), moves);
+    }
+
+    @Test
+    public void testPossibleMoves_allDirectionsBlocked() {
+        int[][] island = {
+            {1,2,1},
+            {3,0,2},
+            {1,3,1},
+        };
+        List<int[]> moves = ExplorerSearch.possibleMoves(island, new int[]{1, 1});
+        assertTrue(moves.isEmpty());
+    }
+
+    @Test
+    public void testPossibleMoves_noDiagonals() {
+        int[][] island = {
+            {1,3,1},
+            {2,0,2},
+            {1,3,1},
+        };
+        List<int[]> moves = ExplorerSearch.possibleMoves(island, new int[]{1, 1});
+        assertTrue(moves.isEmpty());
+    }
+
+    @Test
+    public void testPossibleMoves_topLeftCornerStaysOnIsland() {
+        int[][] island = {
+            {0,1},
+            {1,1},
+        };
+        Set<String> moves = toSet(ExplorerSearch.possibleMoves(island, new int[]{0, 0}));
+        assertEquals(Set.of("1,0", "0,1"), moves);
+    }
+
+    @Test
+    public void testPossibleMoves_bottomRightCornerStaysOnIsland() {
+        int[][] island = {
+            {1,1},
+            {1,0},
+        };
+        Set<String> moves = toSet(ExplorerSearch.possibleMoves(island, new int[]{1, 1}));
+        assertEquals(Set.of("0,1", "1,0"), moves);
+    }
+
+    @Test
+    public void testPossibleMoves_mixedWaterAndMountain() {
+        int[][] island = {
+            {1,2,1},
+            {1,0,3},
+            {1,1,1},
+        };
+        Set<String> moves = toSet(ExplorerSearch.possibleMoves(island, new int[]{1, 1}));
+        assertEquals(Set.of("2,1", "1,0"), moves);
+    }
+
+    @Test
+    public void testPossibleMoves_singleCellIsland() {
+        int[][] island = {{0}};
+        List<int[]> moves = ExplorerSearch.possibleMoves(island, new int[]{0, 0});
+        assertTrue(moves.isEmpty());
+    }
+
+    @Test
+    public void testPossibleMoves_fromFieldCanReturnToStart() {
+        int[][] island = {
+            {0,1,1},
+        };
+        Set<String> moves = toSet(ExplorerSearch.possibleMoves(island, new int[]{0, 1}));
+        assertEquals(Set.of("0,0", "0,2"), moves);
+    }
+
+    // Converts a list of {row, col} locations to a set of "row,col" strings
+    // so tests don't depend on the order moves are returned in
+    private static Set<String> toSet(List<int[]> locations) {
+        Set<String> result = new HashSet<>();
+        for (int[] loc : locations) {
+            result.add(loc[0] + "," + loc[1]);
+        }
+        return result;
     }
 
     // Add more tests here!
