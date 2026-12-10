@@ -34,4 +34,22 @@ public class ExplorerSearch {
         // I STRONGLY RECOMMEND testing some helpers you might make too
         return -1;
     }
+
+    /**
+     * Finds the explorer's starting location (the cell containing 0).
+     *
+     * @param island the locations on the island
+     * @return a two-element array {row, column} of the starting location
+     * @throws IllegalArgumentException if there is no starting location
+     */
+    public static int[] explorerLocation(int[][] island) {
+        for (int r = 0; r < island.length; r++) {
+            for (int c = 0; c < island[r].length; c++) {
+                if (island[r][c] == 0) {
+                    return new int[]{r, c};
+                }
+            }
+        }
+        throw new IllegalArgumentException("No explorer starting location found");
+    }
 }
